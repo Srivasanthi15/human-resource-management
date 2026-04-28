@@ -1,0 +1,4 @@
+com/stackly/human/resource/management/HumanResourceManagementApplicationTests.class
+com/stackly/human/resource/management/service/LeaveRequestServiceTest.class
+com/stackly/human/resource/management/service/EmployeeServiceTest.class
+com/stackly/human/resource/management/service/PayrollServiceTest.class

@@ -1,0 +1,202 @@
+{
+  "info": {
+    "name": "HRMS Backend Collection",
+    "_postman_id": "f6c95d56-7b39-4eb7-8f09-6d4c76f1a0f1",
+    "description": "Postman collection for the HRMS backend assignment deliverable.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Departments - List",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Basic aHJhZG1pbjpocmFkbWluMTIz",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/departments",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "departments"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Employees - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Basic aHJhZG1pbjpocmFkbWluMTIz",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"employeeCode\": \"EMP010\",\n  \"firstName\": \"Anita\",\n  \"lastName\": \"Krishnan\",\n  \"email\": \"anita.krishnan@stackly.com\",\n  \"phone\": \"9876500010\",\n  \"jobTitle\": \"QA Engineer\",\n  \"hireDate\": \"2026-04-20\",\n  \"baseSalary\": 70000,\n  \"departmentId\": 1,\n  \"managerId\": 2\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/employees",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "employees"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Leaves - Apply",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Basic ZW1wbG95ZWU6ZW1wbG95ZWUxMjM=",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"employeeId\": 3,\n  \"startDate\": \"2026-04-25\",\n  \"endDate\": \"2026-04-26\",\n  \"leaveType\": \"ANNUAL\",\n  \"reason\": \"Vacation\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/leaves",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "leaves"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Leaves - Approve",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Basic bWFuYWdlcjptYW5hZ2VyMTIz",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"APPROVED\",\n  \"comments\": \"Approved by manager\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/leaves/2/approval",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "leaves",
+            "2",
+            "approval"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Attendance - Mark",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Basic bWFuYWdlcjptYW5hZ2VyMTIz",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"employeeId\": 3,\n  \"attendanceDate\": \"2026-04-22\",\n  \"attendanceStatus\": \"PRESENT\",\n  \"checkInTime\": \"09:00:00\",\n  \"checkOutTime\": \"18:00:00\",\n  \"notes\": \"Normal work day\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/attendance",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "attendance"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Payroll - Generate",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Basic aHJhZG1pbjpocmFkbWluMTIz",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"employeeId\": 3,\n  \"month\": 4,\n  \"year\": 2026\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/payroll/generate",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "payroll",
+            "generate"
+          ]
+        }
+      }
+    }
+  ]
+}
